@@ -1,0 +1,107 @@
+{
+  "name": "overtone-desktop",
+  "productName": "OVERTONE",
+  "version": "0.2.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "bash build.sh",
+    "stage": "node stage.mjs",
+    "dist": "node stage.mjs && electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "@electron/packager": "18.4.4",
+    "electron-builder": "25.1.8"
+  },
+  "description": "Build sounds from sine waves and real recordings, then write songs with them.",
+  "author": "OVERTONE",
+  "updates": "https://maxlirio.github.io/OVERTONE",
+  "minShell": 1,
+  "build": {
+    "appId": "dev.overtone.app",
+    "productName": "OVERTONE",
+    "files": [
+      "main.js",
+      "preload.cjs",
+      "package.json",
+      "app/**/*"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "asar": false,
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.music",
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "icon": "build/icon.png",
+      "artifactName": "OVERTONE-mac.${ext}",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "OVERTONE records a note from the microphone so it can rebuild the sound."
+      }
+    },
+    "dmg": {
+      "sign": false
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "OVERTONE-Setup.${ext}",
+      "shortcutName": "OVERTONE"
+    },
+    "portable": {
+      "artifactName": "OVERTONE-portable.${ext}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "AudioVideo",
+      "icon": "build/icon.png",
+      "maintainer": "OVERTONE",
+      "artifactName": "OVERTONE-linux.${ext}"
+    },
+    "afterPack": "build/afterpack.cjs"
+  }
+}

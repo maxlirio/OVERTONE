@@ -1,0 +1,63 @@
+# Builds the installers (Mac .dmg, Windows .exe, Linux AppImage and .deb) and
+# attaches them to a release. Runs when a tag like v0.2.0 is pushed, or by hand.
+# Only needed when the program itself changes (desktop/main.js, Electron);
+# ordinary changes reach people through "Publish update".
+name: Build installers
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach the installers to (for example v0.2.0)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            flag: --mac
+          - os: windows-latest
+            flag: --win
+          - os: ubuntu-latest
+            flag: --linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests
+        run: npm test
+      - name: Install
+        working-directory: desktop
+        run: npm ci --no-audit --no-fund
+      - name: Build
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          node stage.mjs
+          npx electron-builder ${{ matrix.flag }} --publish never
+      - name: Attach to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: OVERTONE ${{ github.event.inputs.tag || github.ref_name }}
+          body: |
+            Download from https://maxlirio.github.io/OVERTONE/ (it explains how to open the app the first time).
+            After installing, OVERTONE keeps itself up to date.
+          files: |
+            desktop/dist/OVERTONE-mac.dmg
+            desktop/dist/OVERTONE-Setup.exe
+            desktop/dist/OVERTONE-portable.exe
+            desktop/dist/OVERTONE-linux.AppImage
+            desktop/dist/OVERTONE-linux.deb
+          fail_on_unmatched_files: false

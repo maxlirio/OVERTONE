@@ -1,0 +1,9 @@
+node_modules/
+desktop/dist/
+desktop/app/
+# half a gigabyte of recordings: published as a release download, not in git
+packs/orchestra/samples/
+# working files for the demo video
+video/
+.DS_Store
+*.bak
