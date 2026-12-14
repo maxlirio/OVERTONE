@@ -1,0 +1,40 @@
+# Publishes the website and the app's update. Every push to main that passes
+# the tests becomes the version that installed copies of OVERTONE fetch the
+# next time they start.
+name: Publish update
+
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'css/**', 'js/**', 'fonts/**', 'site/**', 'desktop/package.json', 'desktop/stage.mjs', 'tools/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests (a failing build is never published)
+        run: npm test
+      - name: Build the site
+        run: node desktop/stage.mjs --site _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

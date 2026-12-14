@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OVERTONE — download</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg: #16181d; --panel: #1d2027; --line: #2c303a; --text: #e9e6df; --dim: #9a968c; --accent: #f0a63a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+  header { display: flex; align-items: center; gap: 18px; margin-bottom: 10px; }
+  header img { width: 72px; height: 72px; border-radius: 16px; }
+  h1 { font-size: 34px; letter-spacing: 0.18em; margin: 0; color: var(--accent); font-weight: 700; }
+  h2 { font-size: 19px; margin: 44px 0 10px; }
+  p { margin: 10px 0; }
+  .lead { font-size: 18px; color: var(--text); }
+  .dim { color: var(--dim); }
+  .downloads { display: grid; gap: 12px; margin: 26px 0 8px; }
+  .dl { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .dl.mine { border-color: var(--accent); }
+  .dl b { font-size: 17px; }
+  .dl small { display: block; color: var(--dim); }
+  .dl .links { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  a.btn { display: inline-block; padding: 9px 16px; border-radius: 8px; background: var(--accent); color: #1a1408; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  a.btn.second { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  a { color: var(--accent); }
+  ol, ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+  audio { width: 100%; margin-top: 8px; }
+  code { background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 14px; }
+  .tag { font-size: 12px; color: var(--accent); border: 1px solid var(--accent); border-radius: 20px; padding: 1px 9px; margin-left: 8px; vertical-align: 2px; }
+  @media (max-width: 560px) { .dl { flex-direction: column; align-items: flex-start; } .dl .links { justify-content: flex-start; } }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="icon.png" alt=""><h1>OVERTONE</h1></header>
+  <p class="lead">Build sounds out of sine waves and real recordings, then write songs with them on a staff, a piano roll or a drum grid.</p>
+  <p class="dim" id="ver">Free. Works without an account, and your songs stay on your own computer.</p>
+
+  <div class="downloads">
+    <div class="dl" data-os="mac">
+      <div><b>Mac</b><small>macOS 11 or later, Apple silicon and Intel</small></div>
+      <div class="links"><a class="btn" href="https://github.com/maxlirio/OVERTONE/releases/latest/download/OVERTONE-mac.dmg">Download for Mac (.dmg)</a></div>
+    </div>
+    <div class="dl" data-os="win">
+      <div><b>Windows</b><small>Windows 10 or 11, 64-bit</small></div>
+      <div class="links">
+        <a class="btn" href="https://github.com/maxlirio/OVERTONE/releases/latest/download/OVERTONE-Setup.exe">Download installer (.exe)</a>
+        <a class="btn second" href="https://github.com/maxlirio/OVERTONE/releases/latest/download/OVERTONE-portable.exe">Portable .exe, no install</a>
+      </div>
+    </div>
+    <div class="dl" data-os="linux">
+      <div><b>Linux</b><small>64-bit</small></div>
+      <div class="links">
+        <a class="btn" href="https://github.com/maxlirio/OVERTONE/releases/latest/download/OVERTONE-linux.AppImage">Download AppImage</a>
+        <a class="btn second" href="https://github.com/maxlirio/OVERTONE/releases/latest/download/OVERTONE-linux.deb">.deb for Ubuntu and Debian</a>
+      </div>
+    </div>
+  </div>
+  <p class="dim">Every file is on the <a href="https://github.com/maxlirio/OVERTONE/releases/latest">releases page</a>.</p>
+
+  <h2>Opening it the first time</h2>
+  <p>OVERTONE is not signed with a paid Apple or Microsoft certificate, so your computer will ask whether you trust it the first time. That is expected.</p>
+  <ul>
+    <li><b>Mac:</b> open the .dmg and drag OVERTONE into Applications. Open it once; macOS says it cannot check it. Go to <b>System Settings › Privacy &amp; Security</b>, scroll down and press <b>Open Anyway</b>. If macOS says the app is damaged, open Terminal and run <code>xattr -cr /Applications/OVERTONE.app</code>, then open it again.</li>
+    <li><b>Windows:</b> run the installer. If a blue “Windows protected your PC” box appears, press <b>More info</b>, then <b>Run anyway</b>.</li>
+    <li><b>Linux:</b> make the AppImage runnable (<code>chmod +x OVERTONE-linux.AppImage</code>) and open it, or install the .deb.</li>
+  </ul>
+
+  <h2>Updates</h2>
+  <p>You only download OVERTONE once. Each time it starts it looks here for a newer version, fetches it in the background and asks whether to restart into it. Your songs and sounds are never touched by an update. <b>Help › Check for Updates</b> looks straight away.</p>
+
+  <h2>The orchestra sounds</h2>
+  <p>The first time it opens, OVERTONE offers to fetch the orchestra: 27 instruments made from real recordings (strings, woodwinds, brass, harp, timpani, mallets and a percussion kit). It is a large download, so it is kept out of the installer; you can also get it later from <b>File › Get the Orchestra Sounds</b>. This is what they sound like together:</p>
+  <audio controls preload="none" src="demo.m4a"></audio>
+  <p class="dim">The recordings are from VSCO 2 Community Edition by Versilian Studios, which is in the public domain.</p>
+
+  <h2>Where your work is kept</h2>
+  <p>In a folder called <b>OVERTONE</b> inside your Documents folder: one file for each song and each sound. Copy that folder to back it up or to move to another computer.</p>
+</main>
+<script>
+  // show this computer's download first
+  const ua = navigator.userAgent, os = /Windows/.test(ua) ? 'win' : /Mac/.test(ua) ? 'mac' : /Linux|X11/.test(ua) ? 'linux' : null;
+  const mine = os && document.querySelector('.dl[data-os="' + os + '"]');
+  if (mine) {
+    mine.classList.add('mine');
+    mine.querySelector('b').insertAdjacentHTML('beforeend', '<span class="tag">this computer</span>');
+    mine.parentNode.prepend(mine);
+  }
+  fetch('version.json').then((r) => r.json()).then((v) => {
+    document.getElementById('ver').textContent += ' Current version: ' + v.version + ' (build ' + v.build + ').';
+  }).catch(() => {});
+</script>
+</body>
+</html>

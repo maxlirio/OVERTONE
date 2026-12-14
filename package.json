@@ -1,0 +1,10 @@
+{
+  "name": "overtone",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tools/test-dsp.mjs && node tools/test-model.mjs && node tools/test-analyze.mjs",
+    "serve": "python3 -m http.server 8377"
+  }
+}
