@@ -16,7 +16,10 @@
     "electron-builder": "25.1.8"
   },
   "description": "Build sounds from sine waves and real recordings, then write songs with them.",
-  "author": "OVERTONE",
+  "author": {
+    "name": "OVERTONE",
+    "email": "overtone@users.noreply.github.com"
+  },
   "updates": "https://maxlirio.github.io/OVERTONE",
   "minShell": 1,
   "build": {
@@ -99,9 +102,10 @@
       ],
       "category": "AudioVideo",
       "icon": "build/icon.png",
-      "maintainer": "OVERTONE",
+      "maintainer": "OVERTONE <overtone@users.noreply.github.com>",
       "artifactName": "OVERTONE-linux.${ext}"
     },
     "afterPack": "build/afterpack.cjs"
-  }
+  },
+  "homepage": "https://maxlirio.github.io/OVERTONE/"
 }
